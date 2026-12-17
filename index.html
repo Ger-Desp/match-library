@@ -13,29 +13,48 @@ main{position:relative}
 #mute svg{width:22px;height:22px;display:block}
 #soundOn[hidden],#soundOff[hidden]{display:none!important}
 #revealControls{display:none}
-/* The embedded video always occupies the entire fullscreen viewport.
-   The controls are an overlay; showing or hiding them never resizes it. */
+
+/* Fullscreen reference layout: full-width seek bar, icon-only controls, no panel. */
+.player-icon,#wakeSurface{display:none}
 .player.is-full{display:block;width:100%;height:100%;background:#000;overflow:hidden;border:0;border-radius:0}
 .player.is-full.expanded{height:100dvh;padding:0}
 .player.is-full .video{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto}
 .player.is-full .video iframe{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none}
-.player.is-full .controls{position:absolute;z-index:2;bottom:0;left:0;right:0;display:grid;gap:0;padding:16px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(0,0,0,.68) 65%,rgba(0,0,0,.84));color:#fff;opacity:1;visibility:visible;transform:translateY(0);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.player.is-full .controls{position:absolute;z-index:3;bottom:0;left:0;right:0;display:grid;gap:0;padding:24px max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(0,0,0,.60) 62%,rgba(0,0,0,.82));color:#fff;opacity:1;visibility:visible;transform:translateY(0);transition:opacity .2s ease,transform .2s ease,visibility .2s}
 .player.is-full .status{display:none}
-.player.is-full .timeline{gap:9px}
-.player.is-full .timeline input{height:22px;margin:0;accent-color:var(--accent)}
-.player.is-full .clock{font-size:12px;color:#fff;text-shadow:0 1px 3px #000}
-.player.is-full .buttons{gap:5px;flex-wrap:nowrap}
-.player.is-full .buttons button,.player.is-full .buttons select{min-height:36px;border:0;background:rgba(20,20,20,.62);color:#fff;font-size:13px;border-radius:18px;padding:6px 12px;white-space:nowrap}
-.player.is-full .buttons button:hover,.player.is-full .buttons select:hover{background:rgba(75,75,75,.9)}
-.player.is-full .buttons #mute{min-width:38px;padding:6px 8px}
-.player.is-full #mute svg{width:19px;height:19px}
-.player.is-full .buttons #play{min-width:66px}
-.player.is-full .buttons #full{margin-left:auto}
+.player.is-full .timeline{display:block;width:100%}
+.player.is-full .timeline input{display:block;width:100%;height:24px;min-width:0;margin:0;padding:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
+.player.is-full .timeline input::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,#b9e488 0 var(--progress,0%),rgba(255,255,255,.42) var(--progress,0%) 100%)}
+.player.is-full .timeline input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:12px;margin-top:-4.5px;border:0;border-radius:50%;background:#b9e488}
+.player.is-full .timeline input::-moz-range-track{height:3px;border-radius:2px;background:rgba(255,255,255,.42)}
+.player.is-full .timeline input::-moz-range-progress{height:3px;border-radius:2px;background:#b9e488}
+.player.is-full .timeline input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#b9e488}
+.player.is-full .buttons{display:flex;align-items:center;gap:2px;flex-wrap:nowrap;min-width:0}
+.player.is-full .buttons button,.player.is-full .buttons select{min-height:36px;border:0;background:transparent;color:#fff;font-size:13px;border-radius:4px;padding:4px 8px;white-space:nowrap;box-shadow:none;text-shadow:0 1px 3px #000}
+.player.is-full .buttons button:hover,.player.is-full .buttons select:hover{background:rgba(255,255,255,.14)}
+.player.is-full .button-label{display:none}
+.player.is-full .player-icon{display:none}
+.player.is-full .player-icon svg{display:block;width:23px;height:23px}
+.player.is-full #play[data-state=play] .icon-play,.player.is-full #play[data-state=pause] .icon-pause,.player.is-full #play[data-state=replay] .icon-replay,.player.is-full #full .icon-contract{display:block}
+.player.is-full .buttons #play{order:0;min-width:36px;display:grid;place-items:center;padding:4px}
+.player.is-full .buttons #mute{order:1;min-width:36px;padding:4px}
+.player.is-full #mute svg{width:24px;height:24px}
+.player.is-full #fullClock{order:2;display:inline-flex;align-items:center;white-space:nowrap;margin-left:5px;font-size:13px;text-shadow:0 1px 3px #000;gap:4px}
+.player.is-full .clock{font-size:inherit;color:#fff;font-variant-numeric:tabular-nums}
+.player.is-full .buttons #back{order:3;margin-left:auto}
+.player.is-full .buttons #forward{order:4}
+.player.is-full .buttons #speed{order:5;appearance:none;-webkit-appearance:none;text-align:center;min-width:46px;cursor:pointer}
+.player.is-full .buttons #speed option{background:#181818;color:white}
+.player.is-full .buttons #full{order:6;margin-left:0;display:grid;place-items:center;min-width:36px;padding:4px}
 .player.is-full.controls-hidden .controls{opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none}
-.player.is-full.controls-hidden #revealControls{display:grid;place-items:center;position:absolute;z-index:3;bottom:max(4px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:38px;min-height:30px;padding:4px;border:0;border-radius:18px;background:rgba(0,0,0,.45);color:#fff}
+/* The wake surface receives only the first movement/tap while controls are hidden.
+   It becomes non-interactive immediately upon reveal, restoring native iframe interaction. */
+.player.is-full.controls-hidden #wakeSurface{display:block;position:absolute;inset:0;z-index:2;background:transparent;touch-action:manipulation;cursor:default}
+.player.is-full.controls-hidden #revealControls{display:grid;position:absolute;z-index:4;bottom:4px;left:50%;transform:translateX(-50%);width:38px;min-height:30px;padding:4px;border:0;place-items:center;background:rgba(0,0,0,.5);color:white;opacity:0;pointer-events:none}
+.player.is-full.controls-hidden #revealControls:focus-visible{opacity:1;pointer-events:auto}
 #revealControls svg{width:18px;height:18px}
-@media(pointer:coarse){.player.is-full.controls-hidden #revealControls{width:44px;min-height:40px}.player.is-full .buttons button,.player.is-full .buttons select{min-height:40px}}
-@media(max-width:420px){.player.is-full .buttons{gap:3px}.player.is-full .buttons button,.player.is-full .buttons select{padding:5px 7px;font-size:12px}.player.is-full .buttons #play{min-width:48px}.player.is-full .controls{padding-left:6px;padding-right:6px}.player.is-full .buttons #full{font-size:0;min-width:38px}.player.is-full .buttons #full::after{content:'⛶';font-size:19px}}
+@media(pointer:coarse){.player.is-full .buttons button,.player.is-full .buttons select{min-height:44px}}
+@media(max-width:420px){.player.is-full .buttons{gap:0}.player.is-full .buttons button,.player.is-full .buttons select{padding:4px;font-size:12px}.player.is-full #fullClock{font-size:11px;gap:2px;margin-left:1px}.player.is-full .controls{padding-left:6px;padding-right:6px}.player.is-full .buttons #play,.player.is-full .buttons #mute,.player.is-full .buttons #full{min-width:32px}.player.is-full .buttons #speed{min-width:36px}.player.is-full .player-icon svg,.player.is-full #mute svg{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.player.is-full .controls{transition:none}}
 </style></head>
 <body><main>
@@ -43,8 +62,9 @@ main{position:relative}
 <nav id="matches" aria-label="Matches" hidden></nav>
 <section id="playerShell" class="player" hidden aria-label="Match player">
 <div class="video"><div id="yt"></div></div>
+<div id="wakeSurface" aria-hidden="true"></div>
 <div class="controls"><div class="timeline"><span class="clock" id="elapsed">0:00</span><input id="seek" type="range" min="0" max="0" step="1" value="0" aria-label="Position within match" disabled><span class="clock" id="duration">0:00</span></div>
-<div class="buttons"><button id="play" class="primary" disabled>Play</button><button id="back" disabled aria-label="Rewind 10 seconds">−10s</button><button id="forward" disabled aria-label="Forward 10 seconds">+10s</button><button id="mute" aria-label="Mute" title="Mute" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="soundOn" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path id="soundOff" hidden d="m16 9 5 6m0-6-5 6"/></svg></button><select id="speed" aria-label="Playback speed" title="Playback speed" disabled><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="full" aria-label="Fullscreen">⛶ Fullscreen</button></div><p id="status" class="status" role="status">Loading YouTube player…</p></div>
+<div class="buttons"><button id="play" class="primary" data-state="play" aria-label="Play" title="Play" disabled><span class="button-label" id="playText">Play</span><span class="player-icon icon-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></span><span class="player-icon icon-pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></span><span class="player-icon icon-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/></svg></span></button><button id="back" disabled aria-label="Rewind 10 seconds">−10s</button><button id="forward" disabled aria-label="Forward 10 seconds">+10s</button><button id="mute" aria-label="Mute" title="Mute" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="soundOn" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path id="soundOff" hidden d="m16 9 5 6m0-6-5 6"/></svg></button><select id="speed" aria-label="Playback speed" title="Playback speed" disabled><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><span id="fullClock" hidden><span id="clockSlash"> / </span></span><button id="full" aria-label="Fullscreen" title="Fullscreen"><span class="button-label" id="fullText">⛶ Fullscreen</span><span class="player-icon icon-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span><span class="player-icon icon-contract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg></span></button></div><p id="status" class="status" role="status">Loading YouTube player…</p></div>
 <button id="revealControls" type="button" aria-label="Show playback controls" title="Show playback controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
 </section>
 <div class="after" id="source" hidden><span>Video source: YouTube · Times shown relative to this match.</span><a id="original" target="_blank" rel="noopener noreferrer">Open original on YouTube</a></div>
@@ -65,26 +85,28 @@ const current=()=>matches[index];
 function shareURL(){const u=new URL(location.href);u.hash=new URLSearchParams({m:JSON.stringify(matches)}).toString();return u.href}
 function saveHash(){history.replaceState(null,'',shareURL())}
 function status(s){$('status').textContent=s}
+function setPlayLabel(label){const b=$('play');$('playText').textContent=label;b.dataset.state=label.toLowerCase();b.setAttribute('aria-label',label);b.title=label}
+function paintProgress(){const max=Number(seek.max)||1;seek.style.setProperty('--progress',clamp(Number(seek.value)/max*100,0,100)+'%')}
 function setEnabled(on){for(const id of ['seek','play','back','forward','mute','speed'])$(id).disabled=!on}
-function render(){const has=matches.length>0;for(const id of ['matches','playerShell','share','source','remove'])$(id).hidden=!has;$('matches').replaceChildren();$('editor').open=!has;$('subtitle').textContent=has?matches.length+' match'+(matches.length===1?'':'es')+' · '+format(matches.reduce((a,m)=>a+m.end-m.start,0))+' of footage':'Create a shareable library of YouTube match segments.';matches.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(i===index));b.append(document.createTextNode(m.name));const small=document.createElement('small');small.textContent=format(m.end-m.start);b.append(small);b.onclick=()=>select(i);$('matches').append(b)});if(!has){if(player&&ready)player.stopVideo();return}const m=current();$('original').href='https://www.youtube.com/watch?v='+m.id+'&t='+m.start+'s';seek.max=m.end-m.start;seek.value=0;$('elapsed').textContent='0:00';$('duration').textContent=format(m.end-m.start);$('play').textContent='Play'}
+function render(){const has=matches.length>0;for(const id of ['matches','playerShell','share','source','remove'])$(id).hidden=!has;$('matches').replaceChildren();$('editor').open=!has;$('subtitle').textContent=has?matches.length+' match'+(matches.length===1?'':'es')+' · '+format(matches.reduce((a,m)=>a+m.end-m.start,0))+' of footage':'Create a shareable library of YouTube match segments.';matches.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(i===index));b.append(document.createTextNode(m.name));const small=document.createElement('small');small.textContent=format(m.end-m.start);b.append(small);b.onclick=()=>select(i);$('matches').append(b)});if(!has){if(player&&ready)player.stopVideo();return}const m=current();$('original').href='https://www.youtube.com/watch?v='+m.id+'&t='+m.start+'s';seek.max=m.end-m.start;seek.value=0;$('elapsed').textContent='0:00';$('duration').textContent=format(m.end-m.start);setPlayLabel('Play')}
 function select(i){if(i<0||i>=matches.length)return;index=i;finished=false;drag=false;render();load()}
 function load(){const m=current();if(!m)return;setEnabled(false);status('Loading match…');if(!apiReady)return;loading=true;expected=m.start;transitionUntil=Date.now()+2500;if(!player){const target=document.createElement('div');target.id='yt';document.querySelector('.video').replaceChildren(target);player=new YT.Player(target,{videoId:m.id,playerVars:{controls:0,disablekb:1,fs:0,playsinline:1,rel:0,start:m.start,end:m.end,origin:location.origin},events:{onReady:e=>{ready=true;cue()},onStateChange:state,onError:e=>{loading=false;setEnabled(false);status('YouTube could not play this video (error '+e.data+'). Try opening the original video.')},onPlaybackRateChange:e=>{$('speed').value=String(e.data)}}})}else if(ready){cue()}}
 function cue(){const m=current();if(!m)return;loading=true;expected=m.start;transitionUntil=Date.now()+2000;player.cueVideoById({videoId:m.id,startSeconds:m.start,endSeconds:m.end});setEnabled(true);status('Ready. Press Play to watch.');updateMute();rates()}
 function updateMute(){if(!ready||!player)return;try{const muted=player.isMuted(),label=muted?'Unmute':'Mute';$('soundOn').toggleAttribute('hidden',muted);$('soundOff').toggleAttribute('hidden',!muted);$('mute').setAttribute('aria-label',label);$('mute').title=label}catch{}}
 function rates(){try{const available=player.getAvailablePlaybackRates()||[1],value=player.getPlaybackRate()||1;for(const opt of $('speed').options){opt.disabled=!available.includes(Number(opt.value));opt.title=opt.disabled?'Not available for this video':''}if([...$('speed').options].some(o=>Number(o.value)===value))$('speed').value=String(value)}catch{}}
-function state(e){if(!current()||!ready)return;const s=e.data;if(s===YT.PlayerState.PLAYING){loading=false;$('play').textContent='Pause';status('Playing');rates();if(finished){player.pauseVideo();$('play').textContent='Replay';status('Match finished.')}}else if(s===YT.PlayerState.PAUSED){$('play').textContent=finished?'Replay':'Play';if(!finished)status('Paused')}else if(s===YT.PlayerState.ENDED){finish()}else if(s===YT.PlayerState.CUED){loading=false;rates();status('Ready. Press Play to watch.')}else if(s===YT.PlayerState.BUFFERING){status('Buffering…')}}
-function finish(){if(!current()||finished)return;finished=true;loading=false;player.pauseVideo();const d=current().end-current().start;seek.value=d;$('elapsed').textContent=format(d);$('play').textContent='Replay';status('Match finished. Rewind or press Replay.')}
-function move(relative){if(!ready||!current())return;const m=current(),d=m.end-m.start;relative=clamp(Number(relative),0,d);if(relative>=d){player.pauseVideo();player.seekTo(Math.max(m.start,m.end-.2),true);finish();return}finished=false;expected=m.start+relative;transitionUntil=Date.now()+1800;player.seekTo(expected,true);seek.value=relative;$('elapsed').textContent=format(relative);$('play').textContent=player.getPlayerState()===YT.PlayerState.PLAYING?'Pause':'Play'}
+function state(e){if(!current()||!ready)return;const s=e.data;if(s===YT.PlayerState.PLAYING){loading=false;setPlayLabel('Pause');status('Playing');rates();if(finished){player.pauseVideo();setPlayLabel('Replay');status('Match finished.')}}else if(s===YT.PlayerState.PAUSED){setPlayLabel(finished?'Replay':'Play');if(!finished)status('Paused')}else if(s===YT.PlayerState.ENDED){finish()}else if(s===YT.PlayerState.CUED){loading=false;rates();status('Ready. Press Play to watch.')}else if(s===YT.PlayerState.BUFFERING){status('Buffering…')}}
+function finish(){if(!current()||finished)return;finished=true;loading=false;player.pauseVideo();const d=current().end-current().start;seek.value=d;$('elapsed').textContent=format(d);setPlayLabel('Replay');status('Match finished. Rewind or press Replay.')}
+function move(relative){if(!ready||!current())return;const m=current(),d=m.end-m.start;relative=clamp(Number(relative),0,d);if(relative>=d){player.pauseVideo();player.seekTo(Math.max(m.start,m.end-.2),true);finish();return}finished=false;expected=m.start+relative;transitionUntil=Date.now()+1800;player.seekTo(expected,true);seek.value=relative;$('elapsed').textContent=format(relative);setPlayLabel(player.getPlayerState()===YT.PlayerState.PLAYING?'Pause':'Play')}
 function tick(){if(ready)updateMute();if(!ready||!current()||loading||finished)return;let t;try{t=player.getCurrentTime()}catch{return}if(!Number.isFinite(t))return;const m=current(),s=player.getPlayerState();if(Date.now()<transitionUntil&&Math.abs(t-expected)>4)return;if(s===YT.PlayerState.PLAYING||s===YT.PlayerState.BUFFERING){if(t>=m.end-.12){finish();return}if(t<m.start-2){expected=m.start;transitionUntil=Date.now()+1200;player.seekTo(m.start,true);return}}if(!drag){const v=clamp(t-m.start,0,m.end-m.start);seek.value=v;$('elapsed').textContent=format(v)}}
 $('play').onclick=()=>{if(!ready||!current())return;if(finished){move(0);player.playVideo();return}if(player.getPlayerState()===YT.PlayerState.PLAYING)player.pauseVideo();else {const m=current(),t=player.getCurrentTime();if(t<m.start-1||t>=m.end)move(0);player.playVideo()}};
-$('back').onclick=()=>move(Number(seek.value)-10);$('forward').onclick=()=>move(Number(seek.value)+10);$('mute').onclick=()=>{if(!ready)return;if(player.isMuted())player.unMute();else player.mute();updateMute()};$('speed').onchange=()=>player.setPlaybackRate(Number($('speed').value));seek.addEventListener('input',()=>{drag=true;$('elapsed').textContent=format(Number(seek.value))});seek.addEventListener('change',()=>{move(Number(seek.value));drag=false});seek.addEventListener('blur',()=>{if(drag){move(Number(seek.value));drag=false}});
+$('back').onclick=()=>move(Number(seek.value)-10);$('forward').onclick=()=>move(Number(seek.value)+10);$('mute').onclick=()=>{if(!ready)return;if(player.isMuted())player.unMute();else player.mute();updateMute()};$('speed').onchange=()=>player.setPlaybackRate(Number($('speed').value));seek.addEventListener('input',()=>{drag=true;$('elapsed').textContent=format(Number(seek.value));paintProgress()});seek.addEventListener('change',()=>{move(Number(seek.value));drag=false});seek.addEventListener('blur',()=>{if(drag){move(Number(seek.value));drag=false}});
 
 let hideTimer=0,controlsBusy=false,lastInput='pointer',busySince=0;
-const controls=shell.querySelector('.controls'),reveal=$('revealControls');
+const controls=shell.querySelector('.controls'),reveal=$('revealControls'),wake=$('wakeSurface');
 function isFull(){return !!(document.fullscreenElement===shell||document.webkitFullscreenElement===shell||shell.classList.contains('expanded'))}
 function showControls(){shell.classList.remove('controls-hidden');clearTimeout(hideTimer);if(isFull())hideTimer=setTimeout(hideControls,3000)}
 function hideControls(){if(!isFull())return;if(controlsBusy&&Date.now()-busySince>12000){controlsBusy=false;drag=false}if(drag||controlsBusy||(lastInput==='keyboard'&&controls.contains(document.activeElement))){hideTimer=setTimeout(hideControls,750);return}if(controls.contains(document.activeElement))document.activeElement.blur();shell.classList.add('controls-hidden')}
-function fullLabel(){const on=isFull();shell.classList.toggle('is-full',on);$('full').textContent=on?'⛶ Exit fullscreen':'⛶ Fullscreen';$('full').setAttribute('aria-label',on?'Exit fullscreen':'Fullscreen');controlsBusy=false;showControls()}
+function fullLabel(){const on=isFull(),clock=$('fullClock'),line=shell.querySelector('.timeline');shell.classList.toggle('is-full',on);$('fullText').textContent=on?'⛶ Exit fullscreen':'⛶ Fullscreen';const label=on?'Exit fullscreen':'Fullscreen';$('full').setAttribute('aria-label',label);$('full').title=label;if(on){clock.prepend($('elapsed'));clock.append($('duration'));clock.hidden=false}else{line.prepend($('elapsed'));line.append($('duration'));clock.hidden=true}controlsBusy=false;paintProgress();showControls()}
 document.addEventListener('pointerdown',()=>{lastInput='pointer'},true);
 document.addEventListener('keydown',()=>{lastInput='keyboard'},true);
 controls.addEventListener('pointermove',showControls);
@@ -97,7 +119,12 @@ controls.addEventListener('input',showControls);
 controls.addEventListener('change',()=>{controlsBusy=false;showControls()});
 controls.addEventListener('focusin',showControls);
 controls.addEventListener('focusout',()=>{if(isFull()&&!shell.classList.contains('controls-hidden'))showControls()});
-shell.addEventListener('pointermove',e=>{if(isFull()&&shell.classList.contains('controls-hidden')&&e.clientY>=shell.getBoundingClientRect().bottom-40)showControls()});
+// A cross-origin iframe cannot bubble pointer events to its parent document.
+wake.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')showControls()});
+wake.addEventListener('pointerdown',e=>{e.preventDefault();showControls()});
+wake.addEventListener('touchstart',e=>{if(shell.classList.contains('controls-hidden')){e.preventDefault();showControls()}},{passive:false});
+wake.addEventListener('click',showControls);
+shell.addEventListener('pointermove',e=>{if(isFull()&&e.pointerType==='mouse')showControls()});
 reveal.addEventListener('click',e=>{showControls();if(e.detail===0)$('play').focus()});
 reveal.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showControls()});
 document.addEventListener('keydown',e=>{if(isFull()&&e.key!=='Escape'&&shell.classList.contains('controls-hidden')&&e.key!=='Tab')showControls()});
@@ -106,5 +133,5 @@ $('full').onclick=toggleFull;document.addEventListener('fullscreenchange',fullLa
 $('add').onsubmit=e=>{e.preventDefault();try{const m={name:$('name').value.trim()||'Match '+(matches.length+1),id:parseId($('url').value),start:parseTime($('start').value),end:parseTime($('end').value)};if(!valid(m))throw Error('End must be after start.');if(matches.length>=100)throw Error('Library limit: 100 matches.');matches=sortMatches([...matches,m]);saveHash();select(matches.indexOf(m));$('add').reset();$('editor').open=true;$('editStatus').textContent='Match added. Copy the library link to share.'}catch(err){$('editStatus').textContent=err.message}};
 $('remove').onclick=()=>{if(!current())return;matches.splice(index,1);index=Math.max(0,Math.min(index,matches.length-1));saveHash();select(index);if(!matches.length)render();$('editor').open=true;$('editStatus').textContent='Match removed.'};
 $('share').onclick=async()=>{const link=shareURL();try{await navigator.clipboard.writeText(link);$('share').textContent='Link copied';setTimeout(()=>$('share').textContent='Copy library link',1800)}catch{window.prompt('Copy this link:',link)}};
-window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(current())load()};render();const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.onerror=()=>status('YouTube player could not load. Check your connection or open the original video.');document.head.append(script);setInterval(tick,150);
+window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(current())load()};render();const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.onerror=()=>status('YouTube player could not load. Check your connection or open the original video.');document.head.append(script);setInterval(()=>{tick();paintProgress()},150);
 </script></body></html>
