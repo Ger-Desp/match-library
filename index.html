@@ -77,9 +77,30 @@ main{position:relative}
 #gestureFeedback.right{left:75%}
 @media(max-width:600px){.buttonGroup{gap:5px}}
 @media(max-width:420px){.player.is-full .buttonGroup{gap:0}.player.is-full .buttons{gap:3px}.player.is-full .buttons #back,.player.is-full .buttons #forward{padding-inline:3px}}
+
+.headerActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#shortcutDialog{width:min(720px,calc(100% - 24px));max-height:85dvh;border:1px solid var(--line);border-radius:12px;background:#1b2220;color:var(--ink);padding:20px;overflow:auto}
+#shortcutDialog::backdrop{background:rgba(0,0,0,.68)}
+.shortcutHeader,.shortcutFooter{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shortcutHeader h2{font-size:21px;margin:0}.shortcutFooter{justify-content:flex-end}
+.shortcutList{margin-top:16px;display:grid;grid-template-columns:1fr}
+.shortcutRow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.shortcutRow kbd{font:inherit;font-weight:600;white-space:nowrap;color:var(--accent);text-align:right}
+#shortcutDialog p{font-size:12px;margin:16px 0}
+main.is-theater{max-width:1800px}
+main.is-theater .video{max-height:76vh}
+#miniClose{display:none}
+main.is-mini #playerShell:not(.is-full){position:fixed;inset:auto 16px 16px auto;width:min(410px,calc(100vw - 32px));z-index:90;box-shadow:0 12px 40px #000b}
+main.is-mini #playerShell:not(.is-full) .video{min-height:0}
+main.is-mini #playerShell:not(.is-full) .controls{padding:5px 8px;gap:3px}
+main.is-mini #playerShell:not(.is-full) .buttons{flex-wrap:wrap;gap:4px}
+main.is-mini #playerShell:not(.is-full) .buttonGroup{gap:4px;flex-wrap:wrap}
+main.is-mini #playerShell:not(.is-full) .buttons button,main.is-mini #playerShell:not(.is-full) .buttons select{min-height:32px;padding:4px 7px;font-size:12px}
+main.is-mini #playerShell:not(.is-full) .status{display:none}
+main.is-mini #playerShell:not(.is-full) #miniClose{display:block;position:absolute;z-index:5;right:6px;top:6px;border:0;background:#111b;min-height:32px;padding:2px 10px;font-size:20px}
 </style></head>
 <body><main>
-<header><div><h1>Match Library</h1><p id="subtitle">Watch, rewind and review a selected match.</p></div><button id="share" hidden>Copy library link</button></header>
+<header><div><h1>Match Library</h1><p id="subtitle">Watch, rewind and review a selected match.</p></div><div class="headerActions"><button id="shortcuts" type="button" aria-haspopup="dialog">Keyboard shortcuts</button><button id="share" hidden>Copy library link</button></div></header>
 <nav id="matches" aria-label="Matches" hidden></nav>
 <section id="playerShell" class="player" tabindex="-1" hidden aria-label="Match player">
 <div class="video"><div id="yt"></div><div id="wakeSurface" aria-hidden="true"></div></div>
@@ -87,10 +108,12 @@ main{position:relative}
 <div class="controls"><div class="timeline"><span class="clock" id="elapsed">0:00</span><input id="seek" type="range" min="0" max="0" step="1" value="0" aria-label="Position within match" disabled><span class="clock" id="duration">0:00</span></div>
 <div class="buttons"><div class="buttonGroup buttonLeft"><button id="play" class="primary" data-state="play" aria-label="Play" title="Play" disabled><span class="button-label" id="playText">Play</span><span class="player-icon icon-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></span><span class="player-icon icon-pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></span><span class="player-icon icon-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/></svg></span></button><button id="mute" aria-label="Mute" title="Mute" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="soundOn" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path id="soundOff" hidden d="m16 9 5 6m0-6-5 6"/></svg></button><span id="fullClock" hidden><span id="clockSlash"> / </span></span></div><div class="buttonGroup buttonRight"><button id="back" disabled aria-label="Rewind 10 seconds">−10s</button><button id="forward" disabled aria-label="Forward 10 seconds">+10s</button><select id="speed" aria-label="Playback speed" title="Playback speed" disabled><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="full" aria-label="Fullscreen" title="Fullscreen"><span class="button-label" id="fullText">⛶ Fullscreen</span><span class="player-icon icon-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span><span class="player-icon icon-contract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg></span></button></div></div><p id="status" class="status" role="status">Loading YouTube player…</p></div>
 <button id="revealControls" type="button" aria-label="Show playback controls" title="Show playback controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<button id="miniClose" type="button" aria-label="Close miniplayer" title="Close miniplayer">×</button>
 </section>
 <div class="after" id="source" hidden><span>Video source: YouTube · Times shown relative to this match.</span><a id="original" target="_blank" rel="noopener noreferrer">Open original on YouTube</a></div>
 <section class="editor"><details id="editor"><summary>Add or manage matches</summary><p>Enter a YouTube video and start/end times. Share the library link when finished. Nothing is saved to a server by this page.</p><form id="add"><div class="formgrid"><div class="wide"><label for="name">Match name</label><input id="name" type="text" placeholder="Match 1" maxlength="80"></div><div class="url"><label for="url">YouTube video link or ID</label><input id="url" type="text" required placeholder="https://www.youtube.com/watch?v=…"></div><div><label for="start">Start (HH:MM:SS)</label><input id="start" type="text" required placeholder="04:20:00"></div><div><label for="end">End (HH:MM:SS)</label><input id="end" type="text" required placeholder="05:15:51"></div></div><div class="edit-actions"><button class="primary" type="submit">Add match</button><button type="button" id="remove" hidden>Remove selected match</button></div></form><p id="editStatus" role="status"></p></details></section>
 <p style="font-size:12px;margin-top:22px">This page uses the official YouTube embedded player. Source videos remain on YouTube and are subject to availability. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a>.</p>
+<dialog id="shortcutDialog" aria-labelledby="shortcutHeading"><div class="shortcutHeader"><h2 id="shortcutHeading">Keyboard shortcuts</h2><button id="closeShortcuts" type="button" aria-label="Close keyboard shortcuts">×</button></div><div class="shortcutList"><div class="shortcutRow"><span>Play / pause</span><kbd>Space or K</kbd></div><div class="shortcutRow"><span>Rewind / forward 5 seconds</span><kbd>← / →</kbd></div><div class="shortcutRow"><span>Rewind / forward 10 seconds</span><kbd>J / L</kbd></div><div class="shortcutRow"><span>Previous / next match</span><kbd>Shift + P / N</kbd></div><div class="shortcutRow"><span>Approximate frame step (paused)</span><kbd>, / .</kbd></div><div class="shortcutRow"><span>Decrease / increase playback speed</span><kbd>Shift + , / .</kbd></div><div class="shortcutRow"><span>Seek to 0–90% of match</span><kbd>0–9</kbd></div><div class="shortcutRow"><span>Volume up / down</span><kbd>↑ / ↓</kbd></div><div class="shortcutRow"><span>Toggle mute</span><kbd>M</kbd></div><div class="shortcutRow"><span>Toggle fullscreen</span><kbd>F</kbd></div><div class="shortcutRow"><span>Theater mode</span><kbd>T</kbd></div><div class="shortcutRow"><span>Miniplayer</span><kbd>I</kbd></div><div class="shortcutRow"><span>Close dialog or exit miniplayer</span><kbd>Esc</kbd></div><div class="shortcutRow"><span>Keyboard shortcuts</span><kbd>?</kbd></div></div><p>Frame stepping is approximate with embedded YouTube footage. Chapter shortcuts are unavailable because matches do not have chapter data.</p><div class="shortcutFooter"><button id="dismissShortcuts" type="button">Dismiss</button></div></dialog>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id); const shell=$('playerShell'),seek=$('seek');
@@ -127,7 +150,7 @@ const controls=shell.querySelector('.controls'),reveal=$('revealControls'),wake=
 function isFull(){return !!(document.fullscreenElement===shell||document.webkitFullscreenElement===shell||shell.classList.contains('expanded'))}
 function showControls(){shell.classList.remove('controls-hidden');clearTimeout(hideTimer);if(isFull())hideTimer=setTimeout(hideControls,3000)}
 function hideControls(){if(!isFull())return;if(controlsBusy&&Date.now()-busySince>12000){controlsBusy=false;drag=false}if(drag||controlsBusy||(lastInput==='keyboard'&&controls.contains(document.activeElement))){hideTimer=setTimeout(hideControls,750);return}if(controls.contains(document.activeElement))document.activeElement.blur();shell.classList.add('controls-hidden')}
-function fullLabel(){const on=isFull(),clock=$('fullClock'),line=shell.querySelector('.timeline');shell.classList.toggle('is-full',on);$('fullText').textContent=on?'⛶ Exit fullscreen':'⛶ Fullscreen';const label=on?'Exit fullscreen':'Fullscreen';$('full').setAttribute('aria-label',label);$('full').title=label;if(on){clock.prepend($('elapsed'));clock.append($('duration'));clock.hidden=false}else{line.prepend($('elapsed'));line.append($('duration'));clock.hidden=true}controlsBusy=false;paintProgress();showControls();if(on&&document.activeElement?.tagName==='IFRAME')shell.focus({preventScroll:true})}
+function fullLabel(){const on=isFull(),clock=$('fullClock'),line=shell.querySelector('.timeline');if(!shortcutDialog.open){(on?shell:main).append(shortcutDialog)}shell.classList.toggle('is-full',on);$('fullText').textContent=on?'⛶ Exit fullscreen':'⛶ Fullscreen';const label=on?'Exit fullscreen':'Fullscreen';$('full').setAttribute('aria-label',label);$('full').title=label;if(on){clock.prepend($('elapsed'));clock.append($('duration'));clock.hidden=false}else{line.prepend($('elapsed'));line.append($('duration'));clock.hidden=true}controlsBusy=false;paintProgress();showControls();if(on&&document.activeElement?.tagName==='IFRAME')shell.focus({preventScroll:true})}
 document.addEventListener('pointerdown',()=>{lastInput='pointer'},true);
 document.addEventListener('keydown',()=>{lastInput='keyboard'},true);
 controls.addEventListener('pointermove',showControls);
@@ -155,7 +178,45 @@ wake.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'||!touchStart||t
 wake.addEventListener('click',e=>{if(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents||Date.now()-lastTouchAt<650)return;clearTimeout(mouseClickTimer);if(e.detail!==1)return;mouseClickTimer=setTimeout(togglePlayback,320)});
 wake.addEventListener('dblclick',e=>{if(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents||Date.now()-lastTouchAt<650)return;e.preventDefault();clearTimeout(mouseClickTimer);toggleFull()});
 shell.addEventListener('pointermove',e=>{if(isFull()&&e.pointerType==='mouse')showControls()});
-document.addEventListener('keydown',e=>{if(!current()||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing)return;const t=e.target;if(t?.closest?.('input,textarea,select,[contenteditable=true]'))return;if(t?.closest?.('button,a,summary')&&!shell.contains(t))return;const key=e.key.toLowerCase();if(![' ','spacebar','f','arrowright','arrowleft','arrowup','arrowdown'].includes(key))return;e.preventDefault();if(e.repeat&&(key===' '||key==='spacebar'||key==='f'))return;showControls();switch(key){case ' ':case 'spacebar':togglePlayback();break;case 'f':toggleFull();break;case 'arrowright':relativeSkip(5);break;case 'arrowleft':relativeSkip(-5);break;case 'arrowup':adjustVolume(5);break;case 'arrowdown':adjustVolume(-5);break}});
+const main=document.querySelector('main'),shortcutDialog=$('shortcutDialog');
+function toggleTheater(){if(isFull())return;main.classList.remove('is-mini');main.classList.toggle('is-theater')}
+function toggleMini(){if(isFull())return;main.classList.remove('is-theater');main.classList.toggle('is-mini')}
+function closeMini(){main.classList.remove('is-mini')}
+$('miniClose').onclick=closeMini;
+function openShortcuts(){if(shortcutDialog.open)return;shortcutDialog.showModal()}
+$('shortcuts').onclick=openShortcuts;
+$('closeShortcuts').onclick=$('dismissShortcuts').onclick=()=>shortcutDialog.close();
+function changeSpeed(direction){if(!ready||!player)return;const rates=[...$('speed').options].filter(o=>!o.disabled).map(o=>Number(o.value)).sort((a,b)=>a-b),now=player.getPlaybackRate();const next=direction>0?rates.find(v=>v>now):rates.slice().reverse().find(v=>v<now);if(next!==undefined){player.setPlaybackRate(next);showFeedback(next+'×')}}
+let frameTarget=null,frameAt=0;
+function stepFrame(direction){if(!ready||!current()||player.getPlayerState()!==YT.PlayerState.PAUSED)return;const m=current(),now=Date.now();const time=frameTarget!==null&&now-frameAt<500?frameTarget:player.getCurrentTime();frameTarget=clamp(time+direction/30,m.start,Math.max(m.start,m.end-.04));frameAt=now;finished=false;expected=frameTarget;transitionUntil=now+1800;player.seekTo(frameTarget,true);seek.value=frameTarget-m.start;$('elapsed').textContent=format(frameTarget-m.start);paintProgress()}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
+ if(shortcutDialog.open)return;
+ const t=e.target;if(t?.closest?.('input,textarea,select,[contenteditable=true]'))return;
+ const key=e.key.toLowerCase();
+ if(key==='?'){e.preventDefault();openShortcuts();return}
+ if(key==='escape'&&main.classList.contains('is-mini')&&!isFull()){e.preventDefault();closeMini();return}
+ if(!current())return;
+ if(t?.closest?.('button,a,summary')&&!shell.contains(t))return;
+ const code=e.shiftKey?(e.code==='Comma'?'less':e.code==='Period'?'greater':key==='p'?'prev':key==='n'?'next':key==='<'?'less':key==='>'?'greater':''):key;
+ if(![' ','spacebar','k','f','arrowright','arrowleft','arrowup','arrowdown','j','l','m','t','i',',','.','less','greater','prev','next'].includes(code)&&!/^\d$/.test(code))return;
+ e.preventDefault();
+ if(e.repeat&&[' ','spacebar','k','f','m','t','i','prev','next'].includes(code))return;
+ showControls();
+ switch(code){
+ case ' ':case 'spacebar':case 'k':togglePlayback();break;
+ case 'f':closeMini();toggleFull();break;
+ case 'arrowright':relativeSkip(5);break;case 'arrowleft':relativeSkip(-5);break;
+ case 'arrowup':adjustVolume(5);break;case 'arrowdown':adjustVolume(-5);break;
+ case 'j':relativeSkip(-10);break;case 'l':relativeSkip(10);break;
+ case 'm':if(ready)$('mute').onclick();break;
+ case 't':toggleTheater();break;case 'i':toggleMini();break;
+ case 'prev':if(index>0)select(index-1);break;case 'next':if(index<matches.length-1)select(index+1);break;
+ case ',':stepFrame(-1);break;case '.':stepFrame(1);break;
+ case 'less':changeSpeed(-1);break;case 'greater':changeSpeed(1);break;
+ default:if(/^\d$/.test(code)){move(Math.floor((current().end-current().start)*Number(code)/10));paintProgress()}
+ }
+});
 reveal.addEventListener('click',e=>{showControls();if(e.detail===0)$('play').focus()});
 reveal.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showControls()});
 document.addEventListener('keydown',e=>{if(isFull()&&e.key!=='Escape'&&shell.classList.contains('controls-hidden')&&e.key!=='Tab')showControls()});
